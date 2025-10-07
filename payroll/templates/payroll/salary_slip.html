@@ -1,0 +1,15 @@
+{% extends 'payroll/base.html' %}
+{% block title %}Salary Slip{% endblock %}
+{% block content %}
+<div class="card mx-auto" style="max-width: 450px;">
+  <div class="card-header bg-primary text-white">Salary Slip</div>
+  <div class="card-body">
+    <h5 class="card-title">{{ slip.employee.name }}</h5>
+    <p><b>Designation:</b> {{ slip.employee.designation }}</p>
+    <p><b>Month:</b> {{ slip.month }}</p>
+    <p><b>Total Days Present:</b> {{ slip.total_present }}</p>
+    <hr>
+    <p class="fs-5"><b>Net Salary:</b> ₹{{ slip.net_salary }}</p>
+  </div>
+</div>
+{% endblock %}

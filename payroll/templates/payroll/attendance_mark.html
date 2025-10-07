@@ -1,0 +1,27 @@
+{% extends "payroll/base.html" %}
+{% block title %}Mark Attendance{% endblock %}
+{% block content %}
+<h2 class="mb-4">Mark Attendance for {{ today }}</h2>
+<form method="post" class="bg-white p-4 rounded shadow-sm">{% csrf_token %}
+  <table class="table table-sm">
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Present?</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for employee in employees %}
+      <tr>
+        <td>{{ employee.name }}</td>
+        <td>
+          <input type="checkbox" name="attend_{{ employee.id }}" />
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <button type="submit" class="btn btn-success">Save Attendance</button>
+  <a href="{% url 'attendance_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
